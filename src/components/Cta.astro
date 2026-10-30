@@ -1,0 +1,18 @@
+---
+/** The chamfered call to action: a 220×50 frame that floods with the accent on hover. */
+interface Props { href: string; label: string; class?: string; external?: boolean }
+const { href, label, class: cls, external } = Astro.props;
+const frame = "M220 42L212.932 50H0V0H220V42Z";
+---
+<a class:list={["cta", cls]} href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>
+  <svg class="frame" viewBox="0 0 220 50" preserveAspectRatio="none" aria-hidden="true">
+    <path class="body" d={frame} />
+    <path class="flood" d={frame} />
+    <path class="ring" d={frame} vector-effect="non-scaling-stroke" />
+    <path class="brackets" d="M205 49.5H213L219.5 42V36 M212 0.5H219.5V7 M8 0.5H0.5V7 M7.5 49.5H0.5V42.5" vector-effect="non-scaling-stroke" />
+  </svg>
+  <span class="label">{label}</span>
+  <svg class="arrow" viewBox="0 0 13.7071 10.7071" aria-hidden="true">
+    <path d="M0 5.35355H13M8 10.3536L13 5.35355L8 0.353553" />
+  </svg>
+</a>

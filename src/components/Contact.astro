@@ -1,0 +1,72 @@
+---
+import Split from "./Split.astro";
+import Monogram from "./Monogram.astro";
+import Cta from "./Cta.astro";
+import { contact, nav } from "../data/site";
+import { url } from "../lib/url";
+
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const href = (h: string) => (home ? h : h === "#journal" ? url("blog/") : url(h === "#top" ? "" : h));
+const year = new Date().getFullYear();
+---
+<footer class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="panel">
+    <canvas class="contours" data-contours="--footer-contour" aria-hidden="true"></canvas>
+    <div class="figure" data-footer-figure aria-hidden="true"><Monogram /></div>
+    <div class="grid">
+      <div class="main">
+        <p class="eyebrow" data-rise="0.5rem" data-play="view">contact</p>
+        <Split as="h2" id="contact-title" text="let's get the job done" class="title display" play="view" stagger={90} />
+        <p class="lead up" data-rise="0.75rem" data-play="view" data-delay="300">open to software engineering internships. say hello — i read everything.</p>
+        <div class="cta-row" data-rise="0.75rem" data-play="view" data-delay="420">
+          <Cta href={`mailto:${contact.email}`} label="email me" class="contact-cta" />
+        </div>
+        <dl class="details up" data-rise="0.75rem" data-play="view" data-delay="520">
+          <div><dt>email</dt><dd><a class="hover-accent" href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+          <div><dt>malaysia</dt><dd><a class="hover-accent" href={contact.phoneMyHref}>{contact.phoneMy}</a></dd></div>
+          <div><dt>whatsapp · bd</dt><dd><a class="hover-accent" href={contact.whatsapp} target="_blank" rel="noopener">{contact.phoneBd}</a></dd></div>
+          <div><dt>linkedin</dt><dd><a class="hover-accent" href={contact.linkedin} target="_blank" rel="noopener">fahim-shariar</a></dd></div>
+          <div><dt>github</dt><dd><a class="hover-accent" href={contact.github} target="_blank" rel="noopener">lolziispolzi</a></dd></div>
+        </dl>
+      </div>
+      <nav class="col" aria-label="Footer">
+        {nav.map((n, i) => (
+          <a class="hover-accent" href={href(n.href)}>
+            <Split text={n.label} kind="letters" class="up navlabel" play="view" delay={i * 80} stagger={22} cfg="LABEL" />
+          </a>
+        ))}
+        <a class="hover-accent" href={url(contact.cv)} download>
+          <Split text="cv (.docx)" kind="letters" class="up navlabel" play="view" delay={nav.length * 80} stagger={22} cfg="LABEL" />
+        </a>
+      </nav>
+    </div>
+    <div class="legal up">
+      <span>© {year} fahim shariar · lplinc</span>
+      <span>selangor, malaysia</span>
+      <a class="hover-accent" href={home ? "#top" : url("")}>back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact { position: relative; z-index: 1; background: var(--accent); padding: 1rem; container-type: inline-size; }
+  .panel { position: relative; overflow: hidden; background: var(--surface-black); color: var(--foreground-on-dark); padding: 6rem 1.25rem 1.5rem; min-height: calc(100lvh - 2rem); display: flex; flex-direction: column; }
+  @media (min-width: 640px) { .panel { padding: 7rem 2rem 1.5rem; } }
+  .contours { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .figure { position: absolute; right: -4%; bottom: -6%; width: min(64vw, 40rem); color: var(--raw-color-ink-800); pointer-events: none; }
+  .figure :global(svg) { width: 100%; height: auto; }
+  .grid { position: relative; flex: 1; display: grid; gap: 3rem; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 1fr auto; } }
+  .title { margin-top: 1rem; font-size: clamp(3rem, calc(100cqw / 1440 * 128), 9rem); line-height: 0.88; max-width: 9em; }
+  .lead { margin-top: 1.5rem; font-size: var(--type-lead); color: var(--foreground-on-dark-muted); line-height: 1.15; max-width: 26rem; }
+  .cta-row { margin-top: 2rem; }
+  .contact-cta { --cta-fill: var(--raw-color-ink-900); }
+  .details { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem 2rem; max-width: 52rem; }
+  .details dt { font-size: var(--type-eyebrow); color: var(--foreground-on-dark-faint); }
+  .details dd { margin-top: 0.5rem; font-size: var(--type-body); text-transform: none; word-break: break-word; }
+  .col { display: flex; flex-direction: column; gap: 1rem; align-self: start; font-size: var(--type-title); }
+  @media (min-width: 1024px) { .col { padding-top: 2rem; text-align: right; align-items: flex-end; } }
+  .col :global(.navlabel) { font-family: var(--font-display); font-weight: 700; }
+  .legal { position: relative; margin-top: 4rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; font-size: var(--type-eyebrow); color: var(--foreground-on-dark-faint); }
+</style>

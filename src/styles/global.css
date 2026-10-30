@@ -1,0 +1,218 @@
+/* ------------------------------------------------------------------
+   Tier 1 — raw values. The only place a literal colour appears.
+   ------------------------------------------------------------------ */
+:root {
+  --raw-color-ice-50: #f7fafb;
+  --raw-color-ice-100: #ebeef1;
+  --raw-color-ice-200: #dfe5e9;
+  --raw-color-steel-400: #b6c1c8;
+  --raw-color-ink-950: #090a0b;
+  --raw-color-ink-900: #0e0f14;
+  --raw-color-ink-850: #13151b;
+  --raw-color-ink-800: #1b1d24;
+  --raw-color-ink-700: #2a2d36;
+  --raw-color-ink-alpha-35: rgb(9 10 11 / 0.35);
+  --raw-color-slate-500: #7a7a7a;
+  --raw-color-slate-600: #4d4d4d;
+  --raw-color-slate-900: #1e1e1e;
+  --raw-color-cyan-400: #02d2e3;
+  --raw-color-cyan-alpha-25: rgb(2 210 227 / 0.25);
+  --raw-color-stone-600: #535450;
+  --raw-color-white-alpha-10: rgb(255 255 255 / 0.1);
+  --raw-color-white-alpha-20: rgb(255 255 255 / 0.2);
+  --raw-color-white-alpha-40: rgb(255 255 255 / 0.4);
+  --raw-color-white-alpha-45: rgb(255 255 255 / 0.45);
+  --raw-color-ink-alpha-08: rgb(9 10 11 / 0.08);
+  --raw-color-white: #ffffff;
+
+  --raw-font-size-96: 6rem;
+  --raw-font-size-70: 4.375rem;
+  --raw-font-size-55: 3.4375rem;
+  --raw-font-size-52: 3.25rem;
+  --raw-font-size-38: 2.375rem;
+  --raw-font-size-36: 2.25rem;
+  --raw-font-size-20: 1.25rem;
+  --raw-font-size-18: 1.125rem;
+  --raw-font-size-16: 1rem;
+  --raw-font-size-14: 0.875rem;
+  --raw-font-size-12: 0.75rem;
+
+  /* Tier 2 — roles (light, the default sheet) */
+  --background: var(--raw-color-ice-50);
+  --foreground: var(--raw-color-ink-950);
+  --foreground-muted: var(--raw-color-ink-alpha-35);
+  --surface-dark: var(--raw-color-ink-900);
+  --surface-black: var(--raw-color-ink-950);
+  --surface-muted: var(--raw-color-ice-100);
+  --surface-soft: var(--raw-color-ice-200);
+  --foreground-on-dark: var(--raw-color-white);
+  --foreground-on-dark-muted: var(--raw-color-steel-400);
+  --foreground-on-dark-faint: var(--raw-color-white-alpha-40);
+  --border-muted: var(--raw-color-ice-200);
+  --border-on-dark: var(--raw-color-ink-700);
+  --map-dot: var(--raw-color-slate-500);
+  --map-grid: var(--raw-color-slate-600);
+  --map-grid-ghost: var(--raw-color-slate-900);
+  --map-mark: var(--raw-color-ice-50);
+  --timeline-outline: var(--raw-color-stone-600);
+  --timeline-fill: var(--raw-color-white-alpha-10);
+  --timeline-rail: var(--raw-color-white-alpha-20);
+  --paddock-contour: var(--raw-color-ink-alpha-08);
+  --footer-contour: var(--raw-color-white-alpha-10);
+  --accent: var(--raw-color-cyan-400);
+  --accent-muted: var(--raw-color-cyan-alpha-25);
+  --cta-fill: var(--raw-color-ink-900);
+
+  --type-impact: var(--raw-font-size-96);
+  --type-display-lg: var(--raw-font-size-70);
+  --type-display: var(--raw-font-size-52);
+  --type-display-sm: var(--raw-font-size-55);
+  --type-heading: var(--raw-font-size-38);
+  --type-year: var(--raw-font-size-36);
+  --type-title: var(--raw-font-size-20);
+  --type-lead: var(--raw-font-size-18);
+  --type-label: var(--raw-font-size-16);
+  --type-body: var(--raw-font-size-14);
+  --type-eyebrow: var(--raw-font-size-12);
+
+  --leading-headline: 0.95;
+  --leading-flat: 0.9;
+  --leading-cap: 0.72;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-plate: 700ms;
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+  --ease-plate: cubic-bezier(0.33, 0, 0, 1);
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Oswald", Impact, sans-serif;
+
+  color-scheme: light;
+}
+
+/* Dark sheet — the light ground goes to ink, the dark blocks go one step deeper. */
+:root[data-theme="dark"] {
+  --background: var(--raw-color-ink-850);
+  --foreground: var(--raw-color-ice-50);
+  --foreground-muted: var(--raw-color-white-alpha-45);
+  --surface-dark: var(--raw-color-ink-950);
+  --surface-black: #050506;
+  --surface-muted: var(--raw-color-ink-800);
+  --surface-soft: #20232b;
+  --border-muted: var(--raw-color-ink-700);
+  --paddock-contour: var(--raw-color-white-alpha-10);
+  --map-mark: var(--raw-color-ink-850);
+  --cta-fill: var(--raw-color-ink-950);
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------
+   Root font-size bands: a rem is one design pixel of the frame.
+   ------------------------------------------------------------------ */
+html { font-size: 16px; }
+@media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+@media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+@media (max-width: 1279px) { html { font-size: 16px; } }
+
+@media (min-width: 1441px) and (max-width: 1920px) {
+  [data-hero], [data-work] {
+    --base: calc(1920 / 1440);
+    --type-impact: calc(6rem * var(--base));
+    --type-display-lg: calc(4.375rem * var(--base));
+    --type-display: calc(3.25rem * var(--base));
+    --type-display-sm: calc(3.4375rem * var(--base));
+    --type-heading: calc(2.375rem * var(--base));
+    --type-title: calc(1.25rem * var(--base));
+    --type-lead: calc(1.125rem * var(--base));
+    --type-label: calc(1rem * var(--base));
+    --type-body: calc(0.875rem * var(--base));
+    --type-eyebrow: calc(0.75rem * var(--base));
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+html.locked { position: relative; overflow: hidden; height: 100%; }
+body {
+  margin: 0;
+  min-height: 100lvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--duration-normal) var(--ease-entrance);
+}
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol, dl, dd, h1, h2, h3, h4, p, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--raw-color-ink-950); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.up { text-transform: uppercase; line-height: var(--leading-flat); }
+.display { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: var(--leading-headline); }
+.muted { color: var(--foreground-muted); }
+.hover-accent { transition: color var(--duration-fast) var(--ease-entrance); }
+.hover-accent:hover { color: var(--accent); }
+
+/* Text engine — split units. No overflow clip: the display leadings shave descenders. */
+.split { display: flex; flex-wrap: wrap; column-gap: 0.3em; }
+.split .u { display: inline-block; will-change: transform, opacity; }
+.split.letters { column-gap: 0; flex-wrap: nowrap; white-space: pre; }
+
+/* Before JS runs everything is visible; once it runs, entrances start hidden. */
+html.js [data-rise], html.js .split[data-play] .u { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-rise], html.js .split[data-play] .u { opacity: 1 !important; transform: none !important; }
+}
+
+/* ------------------------------------------------------------------
+   Shared pieces: bracket panel, chamfered CTA
+   ------------------------------------------------------------------ */
+.bracket { position: relative; padding: 1rem; }
+.bracket > .corner { position: absolute; width: 0.625rem; height: 0.625rem; color: currentColor; }
+.bracket > .corner.tr { top: 0; right: 0; }
+.bracket > .corner.tl { top: 0; left: 0; transform: scaleX(-1); }
+.bracket > .corner.bl { bottom: 0; left: 0; transform: scale(-1); }
+.bracket > .corner.br { bottom: 0; right: 0; transform: scaleY(-1); }
+.eyebrow {
+  font-size: var(--type-eyebrow); font-weight: 500; text-transform: uppercase;
+  line-height: var(--leading-flat); letter-spacing: -0.02em; color: var(--accent);
+}
+
+.cta {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  gap: 1.6em; height: 2.5em; min-width: 11em; padding-inline: 1.2em; white-space: nowrap; font-size: var(--type-title);
+  text-transform: uppercase; line-height: var(--leading-flat); color: var(--accent);
+  isolation: isolate;
+}
+.cta > svg.frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.cta .body { fill: var(--cta-fill); }
+.cta .flood { fill: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform var(--duration-normal) var(--ease-plate); }
+.cta .ring { fill: none; stroke: var(--accent); stroke-opacity: 0.25; }
+.cta .brackets { fill: none; stroke: var(--accent); }
+.cta .label { transition: color var(--duration-normal) var(--ease-plate); }
+.cta .arrow { width: 0.65em; height: 0.5em; stroke: currentColor; fill: none; transition: transform var(--duration-fast) var(--ease-entrance); }
+.cta:hover .flood, .cta:focus-visible .flood { transform: scaleX(1); }
+.cta:hover, .cta:focus-visible { color: var(--surface-black); }
+.cta:hover .arrow { transform: translateX(0.25rem); }
+
+/* ------------------------------------------------------------------
+   The sticky stack
+   ------------------------------------------------------------------ */
+.stack { position: relative; background: var(--surface-black); }
+.stack > .layer { position: sticky; top: 0; z-index: 0; }
+.stack > .layer + .layer { z-index: 10; }
+.stack > .layer.last { position: relative; z-index: 20; }
+.layer > .inner { transform-origin: center; }
+.layer > .shade { position: absolute; inset: 0; background: var(--surface-black); opacity: 0; pointer-events: none; }

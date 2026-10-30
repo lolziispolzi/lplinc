@@ -1,0 +1,108 @@
+---
+import Split from "./Split.astro";
+import { journey } from "../data/site";
+---
+<section class="journey" data-journey id="journey" aria-labelledby="journey-title">
+  <header class="head">
+    <p class="eyebrow" data-rise="0.5rem" data-play="view">the journey</p>
+    <Split as="h2" id="journey-title" text="from dhaka to subang jaya" class="title display" play="view" stagger={80} />
+  </header>
+
+  <div class="rail-wrap" data-rail>
+    <div class="rail" aria-hidden="true"><div class="thread" data-thread></div></div>
+    <div class="marker" data-marker aria-hidden="true"></div>
+
+    <ol class="rows">
+      {journey.map((j, i) => (
+        <li class:list={["row", i % 2 ? "flip" : ""]} data-row>
+          <div class="plate-wrap">
+            <div class="plate" data-plate>
+              <div class="plate-in">
+                <span class="plate-fig display" aria-hidden="true">{j.plate}</span>
+                <span class="plate-cap up">{j.caption}</span>
+                <span class="plate-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}/{String(journey.length).padStart(2, "0")}</span>
+              </div>
+            </div>
+          </div>
+          <div class="text">
+            <Split kind="letters" text={j.year} class="year display" data-year data-custom play="view" cfg="YEAR" stagger={40} />
+            <div class="copy" data-copy>
+              <h3 class="jtitle up">{j.title}</h3>
+              <p class="place up">{j.place}</p>
+              <p class="body">{j.body}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .journey {
+    --dp: calc(100cqw / 1440);
+    position: relative; container-type: inline-size; background: var(--surface-black); color: var(--foreground-on-dark);
+    padding: 8rem 1rem 6rem;
+  }
+  @media (min-width: 640px) { .journey { padding-inline: 2rem; } }
+  .head { max-width: 80rem; margin: 0 auto 4rem; }
+  .title { margin-top: 1rem; font-size: clamp(2.5rem, calc(var(--dp) * 96), 7rem); }
+
+  .rail-wrap { position: relative; max-width: 80rem; margin: 0 auto; }
+  .rail { position: absolute; top: 0; bottom: 0; left: 0.5rem; width: 1px; background: var(--timeline-rail); }
+  .thread { position: absolute; inset: 0; background: var(--foreground-on-dark); transform-origin: top; transform: scaleY(0); }
+  .marker { position: absolute; top: 0; left: calc(0.5rem + 0.5px); width: 0.625rem; height: 0.625rem; background: var(--accent); transform: translate(-50%, -50%); }
+  @media (min-width: 900px) {
+    .rail { left: 50%; }
+    .marker { left: calc(50% + 0.5px); }
+  }
+
+  .rows { display: flex; flex-direction: column; }
+  .row { position: relative; display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 0 0 3.5rem 2.25rem; transition: opacity var(--duration-normal) var(--ease-entrance); }
+  @media (min-width: 900px) {
+    .row { grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+    .row .plate-wrap { padding: 2rem 3.5rem 2rem 0; }
+    .row .text { padding: 2rem 0 2rem 3.5rem; }
+    .row.flip .plate-wrap { order: 2; padding: 2rem 0 2rem 3.5rem; }
+    .row.flip .text { order: 1; padding: 2rem 3.5rem 2rem 0; text-align: right; }
+    .row.flip .year { justify-content: flex-end; }
+  }
+  /* Hover dims every other row. */
+  @media (hover: hover) { .rows:has(.row:hover) .row:not(:hover) { opacity: 0.35; } }
+
+  /* Three parallax layers per row, driven by --px (-1…1 around the viewport centre). */
+  .plate-wrap { transform: translateY(calc(var(--px, 0) * -1.5rem)); }
+  .year { transform: translateY(calc(var(--px, 0) * -3.5rem)); }
+  .copy { transform: translateY(calc(var(--px, 0) * -0.75rem)); }
+
+  .plate {
+    position: relative; aspect-ratio: 16 / 10; container-type: inline-size; background: var(--timeline-outline);
+    clip-path: polygon(0 0, calc(100% - 1.5rem) 0, calc(100% - 1.5rem) 0.75rem, 100% 0.75rem, 100% 100%, 1.5rem 100%, 1.5rem calc(100% - 0.75rem), 0 calc(100% - 0.75rem));
+  }
+  .plate-in {
+    position: absolute; inset: 1px; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem 1.75rem;
+    background:
+      radial-gradient(circle at center, var(--timeline-fill) 1px, transparent 1.5px) 0 0 / 10px 10px,
+      var(--surface-black);
+    clip-path: polygon(0 0, calc(100% - 1.5rem) 0, calc(100% - 1.5rem) 0.75rem, 100% 0.75rem, 100% 100%, 1.5rem 100%, 1.5rem calc(100% - 0.75rem), 0 calc(100% - 0.75rem));
+    transition: inset var(--duration-plate) var(--ease-plate), opacity var(--duration-plate) var(--ease-plate);
+  }
+  .plate { transition: opacity var(--duration-plate) var(--ease-plate); }
+  html.js .plate:not(.in) { opacity: 0; }
+  html.js .plate:not(.in) .plate-in { opacity: 0; inset: 2rem; }
+  .row:hover .plate-in { inset: 0.5rem; }
+  .plate-fig { font-size: 20cqw; line-height: 0.85; color: transparent; -webkit-text-stroke: 1px var(--foreground-on-dark); align-self: flex-start; }
+  .row:hover .plate-fig { -webkit-text-stroke-color: var(--accent); }
+  .plate-cap { font-size: var(--type-eyebrow); color: var(--accent); letter-spacing: -0.02em; }
+  .plate-no { position: absolute; bottom: 1.5rem; right: 3rem; font-size: var(--type-eyebrow); color: var(--foreground-on-dark-faint); font-family: var(--font-sans); }
+
+  .text { display: flex; flex-direction: column; gap: 1.25rem; }
+  .year { font-size: var(--type-year); color: var(--foreground-on-dark); }
+  @media (min-width: 900px) { .year { font-size: clamp(2.25rem, calc(var(--dp) * 64), 4.5rem); } }
+  html.js .copy { opacity: 0; }
+  .jtitle { font-size: var(--type-title); font-weight: 700; }
+  .place { margin-top: 0.625rem; font-size: var(--type-eyebrow); color: var(--accent); letter-spacing: -0.02em; }
+  .body { margin-top: 1rem; font-size: var(--type-body); line-height: 1.5; color: var(--foreground-on-dark-muted); max-width: 30rem; }
+  .row.flip .body { margin-left: auto; }
+  @media (max-width: 899px) { .row.flip .body { margin-left: 0; } }
+</style>

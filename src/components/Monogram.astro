@@ -1,0 +1,10 @@
+---
+/** The FS monogram: a chamfered frame, a squared F and S, and one cyan cut. */
+interface Props { class?: string; title?: string }
+const { class: cls, title } = Astro.props;
+---
+<svg class:list={["monogram", cls]} viewBox="0 0 48 48" role={title ? "img" : undefined} aria-hidden={title ? undefined : "true"} aria-label={title}>
+  <path d="M0.5 0.5H47.5V40L40 47.5H0.5Z" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" />
+  <path d="M11 11H24V16H16V22H22V26H16V37H11Z M27 11H38V16H32V22H38V37H27V32H33V26H27Z" fill="currentColor" />
+  <path d="M40.5 47L47 40.5" stroke="var(--accent)" stroke-width="2.5" />
+</svg>

@@ -1,0 +1,76 @@
+---
+import Monogram from "./Monogram.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { nav, contact } from "../data/site";
+import { url } from "../lib/url";
+
+interface Props { home?: boolean; class?: string; [key: string]: unknown }
+const { home = true, class: cls, ...rest } = Astro.props;
+const href = (h: string) => (home ? h : h === "#journal" ? url("blog/") : url(h === "#top" ? "" : h));
+const links = [...nav.map((n) => ({ ...n, href: href(n.href) }))];
+---
+<header class:list={["masthead", cls]} {...rest}>
+  <a class="logo" href={home ? "#top" : url("")} aria-label="Fahim Shariar — home">
+    <Monogram class="mono" />
+    <span class="word up">fahim<br />shariar</span>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <ul>
+      {links.map((l) => <li><a class="up hover-accent" href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="right">
+    <ThemeToggle />
+    <a class="hire up hover-accent" href={`mailto:${contact.email}`}>
+      <span aria-hidden="true">[ </span>hire me<span aria-hidden="true"> → ]</span>
+    </a>
+    <button type="button" class="burger" data-burger aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<template id="sheet-template">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menu" style="opacity:0">
+    <div class="sheet-top">
+      <a class="logo" href={home ? "#top" : url("")} data-sheet-close aria-label="Fahim Shariar — home"><Monogram class="mono" /></a>
+      <button type="button" class="x" data-sheet-close data-sheet-x aria-label="Close menu"><span></span><span></span></button>
+    </div>
+    <nav class="sheet-nav" aria-label="Menu">
+      {links.map((l) => <a class="display hover-accent" href={l.href} data-sheet-item data-sheet-close style="opacity:0">{l.label}</a>)}
+      <a class="display hover-accent accent" href={`mailto:${contact.email}`} data-sheet-item style="opacity:0">hire me</a>
+    </nav>
+  </div>
+</template>
+
+<style>
+  .masthead { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 30; }
+  .logo { display: inline-flex; align-items: center; gap: 0.625rem; color: var(--foreground); }
+  .mono { height: 2rem; width: 2rem; }
+  .word { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1; }
+  .nav { display: none; }
+  .nav ul { display: flex; gap: 4rem; }
+  .nav a, .hire { font-size: var(--type-label); color: var(--foreground); }
+  .right { display: flex; align-items: center; gap: 1.5rem; }
+  .hire { display: none; font-weight: 700; white-space: nowrap; }
+  .burger, .x { position: relative; padding: 0.5rem; margin-right: -0.5rem; width: 2.5rem; height: 2rem; }
+  .burger span, .x span { position: absolute; left: 0.5rem; width: 1.5rem; height: 1px; background: var(--foreground); }
+  .burger span:first-child { top: calc(50% - 0.1875rem); }
+  .burger span:last-child { top: calc(50% + 0.125rem); }
+  .x span { top: 50%; }
+  .x span:first-child { transform: rotate(45deg); }
+  .x span:last-child { transform: rotate(-45deg); }
+  @media (min-width: 1280px) {
+    .nav { display: block; position: absolute; left: 50%; transform: translateX(-50%); }
+    .hire { display: inline; }
+    .burger { display: none; }
+    .right { gap: 2.5rem; }
+  }
+
+  .sheet { position: fixed; inset: 0; z-index: 60; background: var(--background); color: var(--foreground); padding: 1.5rem 2rem; display: flex; flex-direction: column; }
+  .sheet-top { display: flex; align-items: center; justify-content: space-between; }
+  .sheet-nav { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+  .sheet-nav a { font-size: var(--type-heading); line-height: 0.95; }
+  .sheet-nav .accent { color: var(--accent); }
+  @media (min-width: 640px) { .sheet-nav { gap: 1.5rem; } .sheet-nav a { font-size: var(--type-display); } }
+</style>

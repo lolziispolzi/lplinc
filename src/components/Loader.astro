@@ -1,0 +1,28 @@
+---
+import { person } from "../data/site";
+// The monogram's silhouette, letters knocked out, as the veil's mask.
+const mask = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M0 0H48V40.5L40.5 48H0Z M11 11H24V16H16V22H22V26H16V37H11Z M27 11H38V16H32V22H38V37H27V32H33V26H27Z"/></svg>',
+)}")`;
+---
+<div class="veil" data-veil role="status" aria-label="Loading Fahim Shariar">
+  <div class="content" data-veil-content>
+    <div class="mark" style={`-webkit-mask-image:${mask};mask-image:${mask}`}>
+      <div class="shell"></div>
+      <div class="fill" data-veil-fill></div>
+    </div>
+    <p class="name up" data-veil-name style="opacity:0">{person.name}</p>
+  </div>
+  <div class="meter"><div class="meter-fill" data-veil-meter></div></div>
+</div>
+<style>
+  .veil { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--background); pointer-events: auto; }
+  html:not(.js) .veil { display: none; }
+  .content { display: flex; flex-direction: column; align-items: center; }
+  .mark { position: relative; width: 6.5rem; height: 6.5rem; mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
+  .shell { position: absolute; inset: 0; background: var(--foreground); opacity: 0.12; }
+  .fill { position: absolute; inset: 0; background: var(--foreground); transform-origin: top; transform: scaleY(0); }
+  .name { margin-top: 1.75rem; font-size: var(--type-lead); letter-spacing: 0.18em; }
+  .meter { position: absolute; inset-inline: 0; bottom: 0; height: 4px; background: var(--border-muted); }
+  .meter-fill { height: 100%; background: var(--foreground); transform-origin: left; transform: scaleX(0); }
+</style>

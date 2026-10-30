@@ -1,0 +1,49 @@
+---
+import "../styles/global.css";
+import { url } from "../lib/url";
+import { person } from "../data/site";
+
+interface Props { title?: string; description?: string; entry?: "home" | "page" }
+const {
+  title = "Fahim Shariar — Software Engineering student",
+  description = person.summary,
+  entry = "page",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" data-entry={entry}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Fahim Shariar" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+    <meta name="theme-color" content="#f7fafb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Before first paint: theme from storage or the OS, JS flag, and always start at the top.
+      (function () {
+        var d = document.documentElement, t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        d.dataset.theme = t;
+        d.classList.add("js");
+        if (d.dataset.entry === "home") { history.scrollRestoration = "manual"; window.scrollTo(0, 0); }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    {entry === "home" ? <script src="../scripts/main.ts"></script> : <script src="../scripts/page.ts"></script>}
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+/**
+ * The text engine's markup: a visually-hidden copy for assistive technology,
+ * then one aria-hidden inline-block per word or letter for the springs.
+ */
+interface Props {
+  text: string;
+  as?: string;
+  kind?: "words" | "letters";
+  class?: string;
+  play?: "hero" | "view";
+  delay?: number;
+  stagger?: number;
+  cfg?: string;
+  gap?: string;
+  [key: string]: unknown;
+}
+const { text, as = "span", kind = "words", class: cls, play, delay, stagger, cfg, gap, ...rest } = Astro.props;
+const Tag = as as any;
+const units = kind === "words" ? text.split(" ") : [...text];
+---
+<Tag
+  class:list={["split", kind, cls]}
+  data-play={play}
+  data-delay={delay}
+  data-stagger={stagger}
+  data-cfg={cfg}
+  style={gap ? `column-gap:${gap}` : undefined}
+  {...rest}
+><span class="sr-only">{text}</span>{units.map((u) => <span class="u" aria-hidden="true">{u === " " ? " " : u}</span>)}</Tag>

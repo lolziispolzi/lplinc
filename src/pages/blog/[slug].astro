@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from "astro:content";
+import PageShell from "../../components/PageShell.astro";
+import Split from "../../components/Split.astro";
+import { url } from "../../lib/url";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date
+  .toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+  .toLowerCase();
+---
+<PageShell title={`${post.data.title} — Fahim Shariar`} description={post.data.description}>
+  <article class="article">
+    <a class="back up hover-accent" href={url("blog/")}><span aria-hidden="true">← </span>journal</a>
+    <p class="eyebrow meta" data-rise="0.5rem" data-play="view">
+      <time datetime={post.data.date.toISOString()}>{date}</time>
+      {post.data.tags.length > 0 && <span> · {post.data.tags.join(" · ")}</span>}
+    </p>
+    <Split as="h1" text={post.data.title} class="title display" play="view" stagger={60} />
+    <div class="prose" data-rise="1rem" data-play="view" data-delay="300"><Content /></div>
+  </article>
+</PageShell>
+<style>
+  .article { max-width: 46rem; }
+  .back { font-size: var(--type-label); }
+  .meta { margin-top: 3rem; }
+  .title { margin-top: 1rem; font-size: clamp(2.5rem, 6vw, 4.5rem); }
+  .prose { margin-top: 3rem; font-size: 1.0625rem; line-height: 1.7; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin-top: 1.25em; }
+  .prose :global(h2) { margin-top: 2.5em; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 1.75rem; line-height: 1; }
+  .prose :global(ul) { padding-left: 1.25em; list-style: square; }
+  .prose :global(li::marker) { color: var(--accent); }
+  .prose :global(li + li) { margin-top: 0.5em; }
+  .prose :global(a) { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+  .prose :global(a:hover) { color: var(--accent); }
+  .prose :global(code) { font-size: 0.9em; padding: 0.1em 0.35em; background: var(--surface-muted); }
+  .prose :global(pre) { margin-top: 1.5em; padding: 1.25rem; overflow-x: auto; background: var(--surface-dark) !important; color: var(--foreground-on-dark); font-size: 0.875rem; }
+</style>

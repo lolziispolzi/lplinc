@@ -1,0 +1,26 @@
+---
+/** The journal's frame: the masthead on a light sheet, contours behind, the sign-off below. */
+import Base from "../layouts/Base.astro";
+import Masthead from "./Masthead.astro";
+import Contact from "./Contact.astro";
+
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div class="shell">
+    <canvas class="contours" data-contours="--paddock-contour" aria-hidden="true"></canvas>
+    <div class="top"><Masthead home={false} /></div>
+    <main class="main"><slot /></main>
+  </div>
+  <Contact home={false} />
+</Base>
+<style>
+  .shell { position: relative; min-height: 100lvh; overflow: hidden; }
+  .contours { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.5; }
+  .top { position: relative; z-index: 30; padding: 1.5rem 1rem; }
+  @media (min-width: 640px) { .top { padding: 1.5rem 2rem; } }
+  @media (min-width: 1280px) { .top { padding: 1.5rem; } }
+  .main { position: relative; max-width: 90rem; margin: 0 auto; padding: 6rem 1rem 8rem; }
+  @media (min-width: 640px) { .main { padding-inline: 2rem; } }
+</style>
