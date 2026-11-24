@@ -1,218 +1,152 @@
 /* ------------------------------------------------------------------
-   Tier 1 — raw values. The only place a literal colour appears.
+   Tokens — the Lumio system: warm ivory, deep charcoal, three gradients.
    ------------------------------------------------------------------ */
 :root {
-  --raw-color-ice-50: #f7fafb;
-  --raw-color-ice-100: #ebeef1;
-  --raw-color-ice-200: #dfe5e9;
-  --raw-color-steel-400: #b6c1c8;
-  --raw-color-ink-950: #090a0b;
-  --raw-color-ink-900: #0e0f14;
-  --raw-color-ink-850: #13151b;
-  --raw-color-ink-800: #1b1d24;
-  --raw-color-ink-700: #2a2d36;
-  --raw-color-ink-alpha-35: rgb(9 10 11 / 0.35);
-  --raw-color-slate-500: #7a7a7a;
-  --raw-color-slate-600: #4d4d4d;
-  --raw-color-slate-900: #1e1e1e;
-  --raw-color-cyan-400: #02d2e3;
-  --raw-color-cyan-alpha-25: rgb(2 210 227 / 0.25);
-  --raw-color-stone-600: #535450;
-  --raw-color-white-alpha-10: rgb(255 255 255 / 0.1);
-  --raw-color-white-alpha-20: rgb(255 255 255 / 0.2);
-  --raw-color-white-alpha-40: rgb(255 255 255 / 0.4);
-  --raw-color-white-alpha-45: rgb(255 255 255 / 0.45);
-  --raw-color-ink-alpha-08: rgb(9 10 11 / 0.08);
-  --raw-color-white: #ffffff;
+  --bg: #faf9f5;
+  --panel: #f0efeb;
+  --soft: #e9e8e4;
+  --soft-2: #f4f3ef;
+  --card: #fffdf8;
+  --text: #1b1b1b;
+  --muted: #8c8880;
+  --muted-light: #bdbab2;
+  --line: #d9d7d0;
+  --ink: #181818;        /* primary button fill */
+  --on-ink: #faf9f5;
+  --glass: rgb(255 255 255 / 0.8);
+  --glass-edge: rgb(255 255 255 / 0.5);
+  --shadow: 0 8px 30px rgb(27 27 27 / 0.08);
+  --shadow-lg: 0 24px 60px rgb(27 27 27 / 0.14);
 
-  --raw-font-size-96: 6rem;
-  --raw-font-size-70: 4.375rem;
-  --raw-font-size-55: 3.4375rem;
-  --raw-font-size-52: 3.25rem;
-  --raw-font-size-38: 2.375rem;
-  --raw-font-size-36: 2.25rem;
-  --raw-font-size-20: 1.25rem;
-  --raw-font-size-18: 1.125rem;
-  --raw-font-size-16: 1rem;
-  --raw-font-size-14: 0.875rem;
-  --raw-font-size-12: 0.75rem;
+  --g-aura: linear-gradient(135deg, #5b5bf0, #a855f7);
+  --g-sunset: linear-gradient(135deg, #ff416c, #ff4b2b);
+  --g-emerald: linear-gradient(135deg, #10b981, #14b8a6);
+  --g-sky: linear-gradient(45deg, #e0eafc, #cfdef3);
+  --g-candy: linear-gradient(135deg, #ffdee9, #b5fffc);
+  --g-blush: linear-gradient(135deg, #f4f3ef, #e9e8e4);
 
-  /* Tier 2 — roles (light, the default sheet) */
-  --background: var(--raw-color-ice-50);
-  --foreground: var(--raw-color-ink-950);
-  --foreground-muted: var(--raw-color-ink-alpha-35);
-  --surface-dark: var(--raw-color-ink-900);
-  --surface-black: var(--raw-color-ink-950);
-  --surface-muted: var(--raw-color-ice-100);
-  --surface-soft: var(--raw-color-ice-200);
-  --foreground-on-dark: var(--raw-color-white);
-  --foreground-on-dark-muted: var(--raw-color-steel-400);
-  --foreground-on-dark-faint: var(--raw-color-white-alpha-40);
-  --border-muted: var(--raw-color-ice-200);
-  --border-on-dark: var(--raw-color-ink-700);
-  --map-dot: var(--raw-color-slate-500);
-  --map-grid: var(--raw-color-slate-600);
-  --map-grid-ghost: var(--raw-color-slate-900);
-  --map-mark: var(--raw-color-ice-50);
-  --timeline-outline: var(--raw-color-stone-600);
-  --timeline-fill: var(--raw-color-white-alpha-10);
-  --timeline-rail: var(--raw-color-white-alpha-20);
-  --paddock-contour: var(--raw-color-ink-alpha-08);
-  --footer-contour: var(--raw-color-white-alpha-10);
-  --accent: var(--raw-color-cyan-400);
-  --accent-muted: var(--raw-color-cyan-alpha-25);
-  --cta-fill: var(--raw-color-ink-900);
-
-  --type-impact: var(--raw-font-size-96);
-  --type-display-lg: var(--raw-font-size-70);
-  --type-display: var(--raw-font-size-52);
-  --type-display-sm: var(--raw-font-size-55);
-  --type-heading: var(--raw-font-size-38);
-  --type-year: var(--raw-font-size-36);
-  --type-title: var(--raw-font-size-20);
-  --type-lead: var(--raw-font-size-18);
-  --type-label: var(--raw-font-size-16);
-  --type-body: var(--raw-font-size-14);
-  --type-eyebrow: var(--raw-font-size-12);
-
-  --leading-headline: 0.95;
-  --leading-flat: 0.9;
-  --leading-cap: 0.72;
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-plate: 700ms;
-  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
-  --ease-plate: cubic-bezier(0.33, 0, 0, 1);
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
-  --font-display: "Oswald", Impact, sans-serif;
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+  --gutter: 24px;
+  --margin: 40px;
+  --max: 1728px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 
   color-scheme: light;
 }
 
-/* Dark sheet — the light ground goes to ink, the dark blocks go one step deeper. */
 :root[data-theme="dark"] {
-  --background: var(--raw-color-ink-850);
-  --foreground: var(--raw-color-ice-50);
-  --foreground-muted: var(--raw-color-white-alpha-45);
-  --surface-dark: var(--raw-color-ink-950);
-  --surface-black: #050506;
-  --surface-muted: var(--raw-color-ink-800);
-  --surface-soft: #20232b;
-  --border-muted: var(--raw-color-ink-700);
-  --paddock-contour: var(--raw-color-white-alpha-10);
-  --map-mark: var(--raw-color-ink-850);
-  --cta-fill: var(--raw-color-ink-950);
+  --bg: #121211;
+  --panel: #1b1b1a;
+  --soft: #252523;
+  --soft-2: #1e1e1d;
+  --card: #1f1f1e;
+  --text: #f4f2ec;
+  --muted: #9c988f;
+  --muted-light: #5e5b55;
+  --line: #31302d;
+  --ink: #f4f2ec;
+  --on-ink: #151515;
+  --glass: rgb(32 32 31 / 0.8);
+  --glass-edge: rgb(255 255 255 / 0.08);
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.5);
+  --g-sky: linear-gradient(45deg, #1d2740, #2a2f4a);
+  --g-candy: linear-gradient(135deg, #3a2232, #163a3a);
+  --g-blush: linear-gradient(135deg, #1e1e1d, #262624);
   color-scheme: dark;
-}
-
-/* ------------------------------------------------------------------
-   Root font-size bands: a rem is one design pixel of the frame.
-   ------------------------------------------------------------------ */
-html { font-size: 16px; }
-@media (max-width: 1920px) { html { font-size: 0.833333vw; } }
-@media (max-width: 1440px) { html { font-size: 1.111111vw; } }
-@media (max-width: 1279px) { html { font-size: 16px; } }
-
-@media (min-width: 1441px) and (max-width: 1920px) {
-  [data-hero], [data-work] {
-    --base: calc(1920 / 1440);
-    --type-impact: calc(6rem * var(--base));
-    --type-display-lg: calc(4.375rem * var(--base));
-    --type-display: calc(3.25rem * var(--base));
-    --type-display-sm: calc(3.4375rem * var(--base));
-    --type-heading: calc(2.375rem * var(--base));
-    --type-title: calc(1.25rem * var(--base));
-    --type-lead: calc(1.125rem * var(--base));
-    --type-label: calc(1rem * var(--base));
-    --type-body: calc(0.875rem * var(--base));
-    --type-eyebrow: calc(0.75rem * var(--base));
-  }
 }
 
 /* ------------------------------------------------------------------
    Base
    ------------------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: clip; }
-html.locked { position: relative; overflow: hidden; height: 100%; }
 body {
   margin: 0;
-  min-height: 100lvh;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color var(--duration-normal) var(--ease-entrance);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
-img, svg, canvas { display: block; max-width: 100%; }
+img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-ul, ol, dl, dd, h1, h2, h3, h4, p, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
-::selection { background: var(--accent); color: var(--raw-color-ink-950); }
+::selection { background: var(--ink); color: var(--on-ink); }
+:focus-visible { outline: 2px solid #5b5bf0; outline-offset: 3px; border-radius: 6px; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-.up { text-transform: uppercase; line-height: var(--leading-flat); }
-.display { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: var(--leading-headline); }
-.muted { color: var(--foreground-muted); }
-.hover-accent { transition: color var(--duration-fast) var(--ease-entrance); }
-.hover-accent:hover { color: var(--accent); }
 
-/* Text engine — split units. No overflow clip: the display leadings shave descenders. */
-.split { display: flex; flex-wrap: wrap; column-gap: 0.3em; }
-.split .u { display: inline-block; will-change: transform, opacity; }
-.split.letters { column-gap: 0; flex-wrap: nowrap; white-space: pre; }
+/* ------------------------------------------------------------------
+   Type scale
+   ------------------------------------------------------------------ */
+.display { font-size: clamp(44px, 6.4vw, 82px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; text-wrap: balance; }
+.h1 { font-size: clamp(34px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
+.h2 { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; }
+.h3 { font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 700; }
+.body-md { font-size: 15px; line-height: 1.6; }
+.label { font-size: 12px; line-height: 1; letter-spacing: 0.05em; font-weight: 600; }
+.caps { text-transform: uppercase; }
+.muted { color: var(--muted); }
+.balance { text-wrap: balance; }
 
-/* Before JS runs everything is visible; once it runs, entrances start hidden. */
-html.js [data-rise], html.js .split[data-play] .u { opacity: 0; }
+/* ------------------------------------------------------------------
+   Layout + shared pieces
+   ------------------------------------------------------------------ */
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-inline: 20px; }
+@media (min-width: 768px) { .wrap { padding-inline: var(--margin); } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 52px; padding: 0 30px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease), opacity 0.3s;
+}
+.btn-ink { background: var(--ink); color: var(--on-ink); box-shadow: var(--shadow); }
+.btn-ink:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.btn-ghost { background: var(--glass); color: var(--text); border: 1px solid var(--line); backdrop-filter: blur(16px); }
+.btn-ghost:hover { transform: translateY(-2px); }
+
+.pill-tag {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+  background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-edge); font-size: 12px; font-weight: 600; color: var(--text);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px rgb(34 197 94 / 0.6); }
+
+.chip { display: inline-flex; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgb(91 91 240 / 0.1); color: var(--text); }
+.chip.sunset { background: rgb(255 65 108 / 0.12); }
+.chip.emerald { background: rgb(16 185 129 / 0.12); }
+
+.text-link { font-size: 14px; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 4px; transition: color 0.3s; }
+.text-link:hover { color: #ff416c; }
+
+/* Abstract artwork tiles — stand-ins for the design's gradient renders. */
+.art { background-color: #181818; }
+.art-1 { background: radial-gradient(120% 90% at 15% 20%, #ff8a3d 0%, transparent 45%), radial-gradient(90% 90% at 85% 80%, #7c3aed 0%, transparent 55%), linear-gradient(135deg, #1b1b1b, #2a1238); }
+.art-2 { background: radial-gradient(100% 80% at 70% 30%, #f5d08a 0%, transparent 50%), radial-gradient(90% 80% at 20% 90%, #6b4f2a 0%, transparent 60%), linear-gradient(160deg, #2b2418, #0f0d0a); }
+.art-3 { background: radial-gradient(90% 90% at 30% 30%, #d9f99d 0%, transparent 45%), radial-gradient(90% 90% at 80% 80%, #14532d 0%, transparent 60%), linear-gradient(135deg, #1a2e1a, #0b130b); }
+.art-4 { background: radial-gradient(100% 90% at 80% 20%, #22d3ee 0%, transparent 45%), radial-gradient(100% 90% at 10% 90%, #f97316 0%, transparent 55%), linear-gradient(135deg, #0f172a, #1e1b4b); }
+.art-5 { background: radial-gradient(90% 90% at 20% 20%, #fb7185 0%, transparent 50%), radial-gradient(90% 90% at 90% 90%, #fbbf24 0%, transparent 55%), linear-gradient(135deg, #3b0a1e, #1c1917); }
+.art-6 { background: radial-gradient(100% 100% at 50% 0%, #a5b4fc 0%, transparent 50%), radial-gradient(100% 100% at 50% 100%, #0e7490 0%, transparent 55%), linear-gradient(180deg, #1e293b, #0f172a); }
+
+/* Logo mark: the design's ringed initial, with FS. */
+.mark { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid currentColor; font-weight: 700; letter-spacing: -0.04em; line-height: 1; flex-shrink: 0; }
+
+/* Scroll reveal. */
+html.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0ms); }
+html.js [data-reveal].in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-rise], html.js .split[data-play] .u { opacity: 1 !important; transform: none !important; }
+  html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; scroll-behavior: auto !important; }
 }
-
-/* ------------------------------------------------------------------
-   Shared pieces: bracket panel, chamfered CTA
-   ------------------------------------------------------------------ */
-.bracket { position: relative; padding: 1rem; }
-.bracket > .corner { position: absolute; width: 0.625rem; height: 0.625rem; color: currentColor; }
-.bracket > .corner.tr { top: 0; right: 0; }
-.bracket > .corner.tl { top: 0; left: 0; transform: scaleX(-1); }
-.bracket > .corner.bl { bottom: 0; left: 0; transform: scale(-1); }
-.bracket > .corner.br { bottom: 0; right: 0; transform: scaleY(-1); }
-.eyebrow {
-  font-size: var(--type-eyebrow); font-weight: 500; text-transform: uppercase;
-  line-height: var(--leading-flat); letter-spacing: -0.02em; color: var(--accent);
-}
-
-.cta {
-  position: relative; display: inline-flex; align-items: center; justify-content: center;
-  gap: 1.6em; height: 2.5em; min-width: 11em; padding-inline: 1.2em; white-space: nowrap; font-size: var(--type-title);
-  text-transform: uppercase; line-height: var(--leading-flat); color: var(--accent);
-  isolation: isolate;
-}
-.cta > svg.frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
-.cta .body { fill: var(--cta-fill); }
-.cta .flood { fill: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform var(--duration-normal) var(--ease-plate); }
-.cta .ring { fill: none; stroke: var(--accent); stroke-opacity: 0.25; }
-.cta .brackets { fill: none; stroke: var(--accent); }
-.cta .label { transition: color var(--duration-normal) var(--ease-plate); }
-.cta .arrow { width: 0.65em; height: 0.5em; stroke: currentColor; fill: none; transition: transform var(--duration-fast) var(--ease-entrance); }
-.cta:hover .flood, .cta:focus-visible .flood { transform: scaleX(1); }
-.cta:hover, .cta:focus-visible { color: var(--surface-black); }
-.cta:hover .arrow { transform: translateX(0.25rem); }
-
-/* ------------------------------------------------------------------
-   The sticky stack
-   ------------------------------------------------------------------ */
-.stack { position: relative; background: var(--surface-black); }
-.stack > .layer { position: sticky; top: 0; z-index: 0; }
-.stack > .layer + .layer { z-index: 10; }
-.stack > .layer.last { position: relative; z-index: 20; }
-.layer > .inner { transform-origin: center; }
-.layer > .shade { position: absolute; inset: 0; background: var(--surface-black); opacity: 0; pointer-events: none; }

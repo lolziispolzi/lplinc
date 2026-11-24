@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
-import PageShell from "../../components/PageShell.astro";
-import Split from "../../components/Split.astro";
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
 import { url } from "../../lib/url";
 
 export async function getStaticPaths() {
@@ -10,34 +11,37 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const date = post.data.date
-  .toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
-  .toLowerCase();
+const date = post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 ---
-<PageShell title={`${post.data.title} — Fahim Shariar`} description={post.data.description}>
-  <article class="article">
-    <a class="back up hover-accent" href={url("blog/")}><span aria-hidden="true">← </span>journal</a>
-    <p class="eyebrow meta" data-rise="0.5rem" data-play="view">
-      <time datetime={post.data.date.toISOString()}>{date}</time>
-      {post.data.tags.length > 0 && <span> · {post.data.tags.join(" · ")}</span>}
-    </p>
-    <Split as="h1" text={post.data.title} class="title display" play="view" stagger={60} />
-    <div class="prose" data-rise="1rem" data-play="view" data-delay="300"><Content /></div>
-  </article>
-</PageShell>
+<Base title={`${post.data.title} — Fahim Shariar`} description={post.data.description}>
+  <Nav home={false} />
+  <main class="page">
+    <header class="wrap head">
+      <a class="back label" href={url("blog/")}>← Journal</a>
+      <p class="label caps muted meta" data-reveal>{date}{post.data.tags.length > 0 && ` · ${post.data.tags.join(" · ")}`}</p>
+      <h1 class="display title" data-reveal style="--d:80ms">{post.data.title}</h1>
+      <p class="lead muted" data-reveal style="--d:140ms">{post.data.description}</p>
+    </header>
+    <div class="wrap"><div class="cover art art-4" data-reveal style="--d:200ms"></div></div>
+    <article class="prose" data-reveal><Content /></article>
+  </main>
+  <Footer home={false} />
+</Base>
 <style>
-  .article { max-width: 46rem; }
-  .back { font-size: var(--type-label); }
-  .meta { margin-top: 3rem; }
-  .title { margin-top: 1rem; font-size: clamp(2.5rem, 6vw, 4.5rem); }
-  .prose { margin-top: 3rem; font-size: 1.0625rem; line-height: 1.7; }
+  .page { padding-top: 180px; }
+  .head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .back { color: var(--muted); margin-bottom: 40px; transition: color 0.3s; }
+  .back:hover { color: var(--text); }
+  .title { margin-top: 20px; max-width: 18ch; font-size: clamp(38px, 5vw, 64px); }
+  .lead { margin-top: 24px; max-width: 36rem; }
+  .cover { margin: 64px auto 0; max-width: 1200px; height: clamp(240px, 40vw, 520px); border-radius: 40px; box-shadow: var(--shadow-lg); }
+  .prose { max-width: 42rem; margin: 80px auto 0; padding: 0 20px; font-size: 18px; line-height: 1.7; }
   .prose :global(p), .prose :global(ul), .prose :global(ol) { margin-top: 1.25em; }
-  .prose :global(h2) { margin-top: 2.5em; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 1.75rem; line-height: 1; }
-  .prose :global(ul) { padding-left: 1.25em; list-style: square; }
-  .prose :global(li::marker) { color: var(--accent); }
+  .prose :global(h2) { margin-top: 2.2em; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; }
+  .prose :global(ul) { padding-left: 1.25em; list-style: disc; }
   .prose :global(li + li) { margin-top: 0.5em; }
-  .prose :global(a) { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
-  .prose :global(a:hover) { color: var(--accent); }
-  .prose :global(code) { font-size: 0.9em; padding: 0.1em 0.35em; background: var(--surface-muted); }
-  .prose :global(pre) { margin-top: 1.5em; padding: 1.25rem; overflow-x: auto; background: var(--surface-dark) !important; color: var(--foreground-on-dark); font-size: 0.875rem; }
+  .prose :global(a) { text-decoration: underline; text-decoration-color: #ff416c; text-underline-offset: 0.2em; }
+  .prose :global(a:hover) { color: #ff416c; }
+  .prose :global(code) { font-size: 0.9em; padding: 0.15em 0.4em; border-radius: 6px; background: var(--soft); }
+  .prose :global(pre) { margin-top: 1.5em; padding: 20px; border-radius: 20px; overflow-x: auto; font-size: 14px; }
 </style>

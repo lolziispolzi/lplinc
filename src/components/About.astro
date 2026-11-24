@@ -1,0 +1,67 @@
+---
+import { education, experience } from "../data/site";
+---
+<section class="about wrap">
+  <div class="grid">
+    <div class="panel" data-reveal>
+      <div class="files">
+        <div class="files-head">
+          <span class="label">Education</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>
+        </div>
+        <ul>
+          {education.map((e) => (
+            <li>
+              <span class="ico" style={`--c:${e.color}`} aria-hidden="true"></span>
+              <span class="ft"><b>{e.name}</b><span>{e.detail}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="copy">
+      <h3 class="h2" data-reveal>The foundation so far.</h3>
+      <ol class="steps" data-steps data-reveal style="--d:120ms">
+        <span class="bar" data-bar aria-hidden="true"></span>
+        {experience.map((x, i) => (
+          <li class:list={["step", i === 0 && "active"]} tabindex="0">
+            <h4 class="h3">{x.title}</h4>
+            <p class="meta label caps">{x.meta}</p>
+            <p class="body-md muted">{x.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  .about { padding-top: 60px; padding-bottom: 120px; }
+  .grid { display: grid; gap: 56px; align-items: center; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; gap: 100px; } }
+  .panel {
+    border-radius: 40px; padding: 32px; min-height: 520px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--soft-2), var(--soft)); border: 1px solid color-mix(in srgb, var(--line) 30%, transparent); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  }
+  @media (min-width: 1024px) { .panel { min-height: 700px; } }
+  @media (max-width: 767px) { .panel { border-radius: 28px; padding: 16px; min-height: 0; } }
+  .files { width: 100%; max-width: 440px; background: var(--card); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-lg); border: 1px solid color-mix(in srgb, var(--line) 30%, transparent); }
+  .files-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; color: var(--muted); }
+  .files-head .label { color: var(--text); font-size: 14px; font-weight: 700; letter-spacing: 0; }
+  .files ul { display: flex; flex-direction: column; gap: 6px; }
+  .files li { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 14px; transition: background-color 0.3s; }
+  .files li:hover { background: var(--soft); }
+  .ico { width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--c) 18%, transparent); position: relative; flex-shrink: 0; }
+  .ico::after { content: ""; position: absolute; inset: 9px; border-radius: 3px; background: var(--c); }
+  .ft { display: flex; flex-direction: column; line-height: 1.35; }
+  .ft b { font-size: 15px; font-weight: 600; }
+  .ft span { font-size: 13px; color: var(--muted); }
+
+  .copy { max-width: 32rem; }
+  .steps { position: relative; margin-top: 48px; padding-left: 32px; border-left: 3px solid var(--line); display: flex; flex-direction: column; gap: 44px; }
+  .bar { position: absolute; left: -3px; top: 0; width: 3px; height: 0; background: linear-gradient(to bottom, #ff416c, #ff4b2b); transition: top 0.5s var(--ease), height 0.5s var(--ease); }
+  .step { opacity: 0.5; transition: opacity 0.3s; cursor: default; outline: none; }
+  .step.active, .step:hover, .step:focus-visible { opacity: 1; }
+  .meta { margin-top: 10px; color: var(--muted); }
+  .step .body-md { margin-top: 10px; }
+</style>

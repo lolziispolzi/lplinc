@@ -4,15 +4,11 @@
  */
 
 export const person = {
-  name: "fahim shariar",
-  nickname: "reyan",
-  id: "aka reyan",
+  name: "Fahim Shariar",
+  nickname: "Reyan",
   location: "Selangor, Malaysia",
-  role: "Software Engineering student",
   summary:
     "Software Engineering student at Taylor's University, building in Java and C++ and looking for internships where I can design and ship real software.",
-  personal:
-    "Off the keyboard: football, travelling, and getting the job done — legally.",
 };
 
 export const contact = {
@@ -27,120 +23,70 @@ export const contact = {
 };
 
 export const nav = [
-  { label: "about", href: "#top" },
-  { label: "work", href: "#work" },
-  { label: "journey", href: "#journey" },
-  { label: "journal", href: "#journal" },
-  { label: "contact", href: "#contact" },
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Life", href: "#life" },
+  { label: "Journal", href: "#journal" },
 ];
 
-export const meta = [
-  { icon: "flag-bd", label: "Bangladesh → Malaysia" },
-  { icon: "spark", label: "software eng. _2028" },
-  { icon: "spark", label: "Taylor's University" },
+/** The scrolling strip under the hero. */
+export const marquee = [
+  "Java", "C++", "Software design", "Software development",
+  "Taylor's University", "Dean's List", "HKUST PLACE 2026", "Subroto Cup 2022",
 ];
 
-export const stats = [
-  { label: "CGPA", value: "3.20" },
-  { label: "Projects", value: "3" },
-  { label: "Grad", value: "2028" },
+export const education = [
+  { name: "Taylor's University", detail: "BSc Software Engineering (Hons) · 2028", color: "#ff4b2b" },
+  { name: "HKUST PLACE Summer Camp", detail: "Guangzhou & Hong Kong · 2026", color: "#8a2387" },
+  { name: "CAIE A Levels", detail: "BAF Shaheen English Medium College · 2024", color: "#e94057" },
+  { name: "CAIE O Levels", detail: "6 As, 1 C · 2022", color: "#f27121" },
 ];
 
-export const skills = ["Software design", "Software development", "Java", "C++"];
+export const experience = [
+  {
+    title: "University placement consultant",
+    meta: "BAF SEMC, Dhaka · Sep–Dec 2023",
+    body: "Advised 15–20 students on university choice, ran their applications end to end and matched scholarships — 100% application success.",
+  },
+  {
+    title: "Subroto Cup International",
+    meta: "Bangladesh Air Force · 2022",
+    body: "Represented the Bangladesh Air Force on an international stage at the Subroto Cup International Football Tournament.",
+  },
+  {
+    title: "Awards & recognition",
+    meta: "2022 – now",
+    body: "Dean's List at Taylor's, the Daily Star Award and the Chief of Air Staff Award for academic results.",
+  },
+];
 
-/** "My part" lines are TODO: replace with exactly what you built. */
+/** "part" lines are TODO: replace with exactly what you built. */
 export const projects = [
   {
-    no: "01",
+    id: "weather",
     name: "WEather",
     kind: "AI weather forecast",
     part: "Designed and developed the forecasting app — data pipeline, model integration and the interface that turns predictions into something readable.",
     tags: ["AI", "Forecasting", "App"],
     href: "",
+    panel: "var(--g-sky)",
   },
   {
-    no: "02",
+    id: "mindful",
     name: "Mindful chat",
     kind: "AI chatbot for mental-health support",
     part: "Built the conversational flow and the safety-first design of a chatbot that offers a calm first point of contact and signposts real help.",
     tags: ["AI", "Chatbot", "Wellbeing"],
     href: "",
+    panel: "var(--g-candy)",
   },
   {
-    no: "03",
+    id: "styledc",
     name: "styledc.org",
     kind: "Website for a construction company",
     part: "Designed and developed the company's public site — structure, layout and build — to present its services and projects to clients.",
     tags: ["Web", "Design", "Client work"],
     href: "https://styledc.org",
+    panel: "var(--g-blush)",
   },
-];
-
-/** The journey timeline, oldest first. `plate` is the big figure on the card. */
-export const journey = [
-  {
-    year: "2022",
-    title: "O Levels",
-    place: "BAF Shaheen English Medium College",
-    body: "6 As and 1 C in CAIE O Levels — awarded the Chief of Air Staff Award and the Daily Star Award for academic achievement.",
-    plate: "6A·1C",
-    caption: "caie o levels",
-  },
-  {
-    year: "2022",
-    title: "Subroto Cup",
-    place: "Bangladesh Air Force",
-    body: "Represented the Bangladesh Air Force on an international stage at the Subroto Cup International Football Tournament.",
-    plate: "INTL",
-    caption: "subroto cup football",
-  },
-  {
-    year: "2023",
-    title: "Placement consultant",
-    place: "University Placement Services, BAF SEMC",
-    body: "Advised 15–20 students on university choice, ran their applications end to end and matched scholarships — 100% application success.",
-    plate: "100%",
-    caption: "application success",
-  },
-  {
-    year: "2024",
-    title: "A Levels",
-    place: "BAF Shaheen English Medium College",
-    body: "Completed CAIE A Levels in Dhaka, then moved to Malaysia to study software engineering.",
-    plate: "2C·1D",
-    caption: "caie a levels",
-  },
-  {
-    // TODO: confirm the year you started at Taylor's.
-    year: "2025",
-    title: "Software Engineering",
-    place: "Taylor's University, Subang Jaya",
-    body: "Bachelor of Software Engineering (Honours). Current CGPA 3.20, Dean's List recipient.",
-    plate: "BSE",
-    caption: "taylor's university",
-  },
-  {
-    year: "2026",
-    title: "PLACE Summer Camp",
-    place: "HKUST — Guangzhou & Hong Kong",
-    body: "Completed the PLACE Summer Camp hosted by The Hong Kong University of Science and Technology.",
-    plate: "HKUST",
-    caption: "guangzhou · hong kong",
-  },
-  {
-    year: "2028",
-    title: "Graduation",
-    place: "Taylor's University",
-    body: "Finishing the degree — and looking for the internships and roles that come before and after it.",
-    plate: "NEXT",
-    caption: "expected graduation",
-  },
-];
-
-export const offClock = [
-  { label: "Football", note: "the main one", live: true },
-  { label: "Travel", note: "new cities" },
-  { label: "Boxing", note: "discipline" },
-  { label: "Cycling", note: "long rides" },
-  { label: "Running", note: "clear head" },
 ];

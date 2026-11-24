@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import { url } from "../lib/url";
+import PostCard from "./PostCard.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<section class="journal wrap" id="journal">
+  <div class="head">
+    <h2 class="h2" data-reveal>Latest from the journal</h2>
+    <a class="text-link" href={url("blog/")}>View all</a>
+  </div>
+  <div class="grid">
+    {posts.map((p, i) => <PostCard post={p} index={i} />)}
+    {Array.from({ length: 3 - posts.length }, (_, i) => (
+      <div class="soon" data-reveal style={`--d:${(posts.length + i) * 80}ms`} aria-hidden="true">
+        <div class="ph"><span class="pill-tag">Coming soon</span></div>
+        <p class="meta">Next entry</p>
+        <p class="t">More notes on the way</p>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .journal { padding-top: 120px; padding-bottom: 120px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; }
+  .grid { display: grid; gap: 32px; }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .soon { display: none; }
+  @media (min-width: 768px) { .soon { display: block; } }
+  .ph { height: 450px; border-radius: 32px; margin-bottom: 24px; display: grid; place-items: center; background: linear-gradient(135deg, var(--soft-2), var(--soft)); border: 1px dashed var(--line); }
+  .meta { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+  .t { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--muted-light); }
+</style>

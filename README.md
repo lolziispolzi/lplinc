@@ -1,20 +1,21 @@
 # lplinc — Fahim Shariar (Reyan)
 
-Personal site and journal. Astro, no UI framework; the motion engine (one rAF
-ticker, react-spring-style springs, text reveals, the sticky stack), the WebGL
-hero, the circuit map and the contour canvases are hand-written in `src/scripts/`.
+Personal site and journal, built with Astro in the Lumio design system
+(warm ivory, Inter, glass cards, three signature gradients). Page behaviour —
+smooth scroll, reveals, theme toggle, project tabs — is in `src/scripts/site.ts`.
 
 ## Edit the content
 
 | What | Where |
 | --- | --- |
-| Name, contact links, projects, timeline, hobbies | `src/data/site.ts` |
+| Name, contact links, projects, education, experience | `src/data/site.ts` |
+| Photos | `src/assets/` (Astro resizes and compresses them on build) |
 | Journal posts | `src/content/blog/*.md` (front matter: title, description, date, tags, draft) |
 | CV download | `public/fahim-shariar-cv.docx` (swap for a PDF and update `contact.cv`) |
 | Colours and type scale | tokens at the top of `src/styles/global.css` |
 
 Items marked `TODO` in `site.ts` are placeholders to confirm (your exact part in
-each project, the year you started at Taylor's).
+each project).
 
 ## Run it
 
