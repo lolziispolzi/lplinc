@@ -60,6 +60,18 @@ export const experience = [
   },
 ];
 
+/** Smaller things built on the side, listed under the main projects. */
+export const sideProjects = [
+  {
+    name: "NotchIsland",
+    kind: "macOS app",
+    summary:
+      "A Dynamic Island for the MacBook notch, in native Swift. Hover the notch for music with synced lyrics, weather, calendar, live scores, notes and a file drop zone.",
+    tags: ["Swift", "SwiftUI", "macOS", "Open source"],
+    href: "https://github.com/lolziispolzi/notchisland",
+  },
+];
+
 /** "part" lines are TODO: replace with exactly what you built. */
 export const projects = [
   {
