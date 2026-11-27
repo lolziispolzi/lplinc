@@ -4,20 +4,21 @@ import { url } from "../lib/url";
 
 interface Props { post: CollectionEntry<"blog">; index: number }
 const { post, index } = Astro.props;
-const date = post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-const kind = post.data.tags[0] ? post.data.tags[0][0].toUpperCase() + post.data.tags[0].slice(1) : "Note";
+const date = post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const kind = post.data.tags[0] ?? "note";
+const words = post.body?.split(/\s+/).length ?? 0;
 ---
-<a class="post" href={url(`blog/${post.id}/`)} data-reveal style={`--d:${index * 80}ms`}>
-  <div class:list={["img art", `art-${[4, 2, 3][index % 3]}`]}></div>
-  <p class="meta">{kind} • {date}</p>
+<a class="post sheet" href={url(`blog/${post.id}/`)} data-reveal style={`--d:${index * 60}ms`}>
+  <div class="top label"><span class="accent">{kind}</span><span class="faint">{date}</span></div>
   <h3 class="h3 t">{post.data.title}</h3>
+  <p class="body-md muted">{post.data.description}</p>
+  <div class="foot label faint"><span>{Math.max(1, Math.round(words / 200))} min read</span><span class="arr">→</span></div>
 </a>
 <style>
-  .post { display: block; }
-  .img { height: 450px; border-radius: 32px; margin-bottom: 24px; box-shadow: var(--shadow); transition: transform 0.7s var(--ease); }
-  @media (max-width: 767px) { .img { height: 300px; border-radius: 26px; } }
-  .post:hover .img { transform: scale(1.02); }
-  .meta { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
-  .t { font-size: 20px; transition: color 0.3s; }
-  .post:hover .t { color: #ff416c; }
+  .post { padding: 24px; display: flex; flex-direction: column; gap: 14px; min-height: 260px; transition: border-color 0.12s linear; }
+  .post:hover { border-color: var(--line-strong); }
+  .top { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+  .foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; }
+  .arr { transition: transform 0.12s linear; }
+  .post:hover .arr { transform: translateX(4px); color: var(--text); }
 </style>

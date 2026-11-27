@@ -23,23 +23,51 @@ export const contact = {
 };
 
 export const nav = [
-  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
   { label: "Life", href: "#life" },
   { label: "Journal", href: "#journal" },
+  { label: "Contact", href: "#contact" },
 ];
 
-/** The scrolling strip under the hero. */
-export const marquee = [
-  "Java", "C++", "Software design", "Software development",
-  "Taylor's University", "Dean's List", "HKUST PLACE 2026", "Subroto Cup 2022",
+/** The figures band under the hero. */
+export const stats = [
+  { value: "2028", unit: "BSc", label: "Software Engineering", note: "Taylor's University" },
+  { value: "04", unit: "builds", label: "Projects shipped", note: "AI, web and macOS" },
+  { value: "100", unit: "%", label: "Application success", note: "15–20 students advised" },
+  { value: "6", unit: "As", label: "CAIE O Levels", note: "Dean's List at Taylor's" },
 ];
+
+/** What I do — the three cards under the figures. */
+export const disciplines = [
+  {
+    kind: "Design",
+    title: "Software design",
+    body: "Turning a loose brief into a structure: requirements, components and the data that moves between them, before the first line of code.",
+    tags: ["Requirements", "System design", "UI"],
+  },
+  {
+    kind: "Build",
+    title: "Development in Java & C++",
+    body: "Object-oriented code that stays readable — coursework, team projects and the tools I build for myself.",
+    tags: ["Java", "C++", "OOP"],
+  },
+  {
+    kind: "Ship",
+    title: "AI, web & macOS products",
+    body: "From a weather forecaster and a support chatbot to a live client site and a native Mac app — ideas taken all the way to something people use.",
+    tags: ["AI", "Web", "Swift"],
+  },
+];
+
+/** One line in my own words, shown on the experience section. */
+export const motto = "Discipline on the pitch taught me how to work in a team under pressure. I bring the same thing to every line of code.";
 
 export const education = [
-  { name: "Taylor's University", detail: "BSc Software Engineering (Hons) · 2028", color: "#ff4b2b" },
-  { name: "HKUST PLACE Summer Camp", detail: "Guangzhou & Hong Kong · 2026", color: "#8a2387" },
-  { name: "CAIE A Levels", detail: "BAF Shaheen English Medium College · 2024", color: "#e94057" },
-  { name: "CAIE O Levels", detail: "6 As, 1 C · 2022", color: "#f27121" },
+  { name: "Taylor's University", detail: "BSc Software Engineering (Hons) · 2028" },
+  { name: "HKUST PLACE Summer Camp", detail: "Guangzhou & Hong Kong · 2026" },
+  { name: "CAIE A Levels", detail: "BAF Shaheen English Medium College · 2024" },
+  { name: "CAIE O Levels", detail: "6 As, 1 C · 2022" },
 ];
 
 export const experience = [
@@ -81,7 +109,6 @@ export const projects = [
     part: "Designed and developed the forecasting app — data pipeline, model integration and the interface that turns predictions into something readable.",
     tags: ["AI", "Forecasting", "App"],
     href: "",
-    panel: "var(--g-sky)",
   },
   {
     id: "mindful",
@@ -90,7 +117,6 @@ export const projects = [
     part: "Built the conversational flow and the safety-first design of a chatbot that offers a calm first point of contact and signposts real help.",
     tags: ["AI", "Chatbot", "Wellbeing"],
     href: "",
-    panel: "var(--g-candy)",
   },
   {
     id: "styledc",
@@ -99,6 +125,5 @@ export const projects = [
     part: "Designed and developed the company's public site — structure, layout and build — to present its services and projects to clients.",
     tags: ["Web", "Design", "Client work"],
     href: "https://styledc.org",
-    panel: "var(--g-blush)",
   },
 ];

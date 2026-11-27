@@ -1,0 +1,100 @@
+---
+/** The "live probe" band: NotchIsland, with a drawn preview of the island. */
+import { sideProjects } from "../data/site";
+const p = sideProjects[0];
+---
+<section class="band section probe" aria-labelledby="side-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="label accent" data-reveal>Side project // Open source</p>
+      <h2 class="h1 title" id="side-title" data-reveal style="--d:60ms">{p.name}</h2>
+      <p class="body-lg muted" data-reveal style="--d:120ms">{p.summary}</p>
+      <dl class="spec sheet mono" data-reveal style="--d:180ms">
+        <div><dt class="faint">PLATFORM:</dt><dd class="accent">macOS 14+ · {p.kind}</dd></div>
+        <div><dt class="faint">LANGUAGE:</dt><dd>Swift / SwiftUI</dd></div>
+        <div><dt class="faint">SOURCE:</dt><dd><a class="cmd" href={p.href} target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a></dd></div>
+      </dl>
+    </div>
+
+    <figure class="panel" data-reveal style="--d:120ms">
+      <figcaption class="p-head label">
+        <span>NotchIsland // Preview</span>
+        <span class="run"><span class="dot live"></span>Running</span>
+      </figcaption>
+      <div class="screen" aria-hidden="true">
+        <div class="menubar"><span></span><span></span><span></span><i></i><span class="r"></span><span class="r"></span></div>
+        <div class="island">
+          <div class="art"></div>
+          <div class="np">
+            <b>Now playing</b>
+            <span>Synced lyrics · line 12</span>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="eq"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="widgets">
+          <div><span class="label">Weather</span><b>31°</b></div>
+          <div><span class="label">Next</span><b>10:00</b></div>
+          <div class="hot"><span class="label">Live</span><b>2 – 1</b></div>
+        </div>
+      </div>
+      <div class="p-foot label">
+        <span>{p.tags.join(" · ")}</span>
+        <span class="ok">Build: passing</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 5fr 7fr; gap: 48px; } }
+  .copy { display: flex; flex-direction: column; gap: 18px; }
+  .title { font-size: clamp(34px, 4vw, 48px); }
+  .spec { padding: 16px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .spec div { display: flex; justify-content: space-between; gap: 16px; }
+  .spec dd { text-align: right; color: var(--text); }
+  .spec .accent { color: var(--accent-ink); }
+
+  .panel { background: var(--panel); color: var(--panel-text); border: 1px solid var(--panel-edge); padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .p-head, .p-foot { display: flex; justify-content: space-between; gap: 16px; color: var(--panel-text); }
+  .p-foot span:first-child { color: var(--panel-muted); }
+  .run { display: flex; align-items: center; gap: 8px; color: var(--accent); }
+  .ok { color: #10b981; }
+
+  .screen {
+    position: relative; height: 280px; overflow: hidden; border: 1px solid var(--panel-line);
+    background-color: var(--panel-2);
+    background-image: linear-gradient(var(--panel-line) 1px, transparent 1px), linear-gradient(90deg, var(--panel-line) 1px, transparent 1px);
+    background-size: 40px 40px; background-position: -1px -1px;
+  }
+  .menubar { position: absolute; inset: 0 0 auto; height: 22px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: rgb(255 255 255 / 0.06); border-bottom: 1px solid var(--panel-line); }
+  .menubar span { width: 22px; height: 4px; background: var(--panel-muted); opacity: 0.6; }
+  .menubar .r { width: 10px; }
+  .menubar i { flex: 1; }
+  .island {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(360px, 82%);
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px 16px; background: #000; border: 1px solid #2a2a2a; border-top: 0;
+    border-radius: 0 0 22px 22px;
+  }
+  .art { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), #7c2d12); flex-shrink: 0; }
+  .np { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .np b { color: #f5f5f3; font-weight: 600; }
+  .np span { color: #8f8f8f; font-size: 11px; font-family: var(--mono); }
+  .bar { margin-top: 6px; height: 2px; background: #2a2a2a; }
+  .bar i { display: block; width: 46%; height: 100%; background: var(--accent); }
+  .eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+  .eq i { width: 3px; background: var(--accent); animation: eq 0.9s steps(4) infinite alternate; }
+  .eq i:nth-child(1) { height: 40%; }
+  .eq i:nth-child(2) { height: 90%; animation-delay: -0.3s; }
+  .eq i:nth-child(3) { height: 60%; animation-delay: -0.6s; }
+  .eq i:nth-child(4) { height: 30%; animation-delay: -0.15s; }
+  @keyframes eq { to { height: 15%; } }
+  .widgets { position: absolute; left: 24px; right: 24px; bottom: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .widgets div { background: #000; border: 1px solid var(--panel-line); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .widgets .label { color: #8f8f8f; font-size: 10px; }
+  .widgets b { font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: #f5f5f3; }
+  .widgets .hot { border-color: var(--accent); }
+  .widgets .hot b { color: var(--accent); }
+  @media (max-width: 520px) { .widgets b { font-size: 17px; } .widgets { left: 12px; right: 12px; bottom: 12px; } }
+</style>

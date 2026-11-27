@@ -1,0 +1,37 @@
+---
+import { disciplines } from "../data/site";
+---
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-reveal>
+        <span class="label faint">What I do</span>
+        <h2 class="h1">Core disciplines</h2>
+      </div>
+      <p class="mono faint" data-reveal>Ref: FS-01-2026</p>
+    </div>
+    <div class="cards">
+      {disciplines.map((d, i) => (
+        <article class="card sheet" data-reveal style={`--d:${i * 60}ms`}>
+          <div class="top">
+            <span class="idx">0{i + 1}</span>
+            <span class="tag">{d.kind}</span>
+          </div>
+          <h3 class="h3">{d.title}</h3>
+          <p class="body-md muted">{d.body}</p>
+          <div class="tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  .card { padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.12s linear; }
+  .card:hover { border-color: var(--line-strong); }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .idx { font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .card .tags { margin-top: auto; padding-top: 10px; }
+</style>

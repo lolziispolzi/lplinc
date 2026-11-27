@@ -12,36 +12,46 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const date = post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const words = post.body?.split(/\s+/).length ?? 0;
 ---
 <Base title={`${post.data.title} — Fahim Shariar`} description={post.data.description}>
   <Nav home={false} />
-  <main class="page">
-    <header class="wrap head">
-      <a class="back label" href={url("blog/")}>← Journal</a>
-      <p class="label caps muted meta" data-reveal>{date}{post.data.tags.length > 0 && ` · ${post.data.tags.join(" · ")}`}</p>
-      <h1 class="display title" data-reveal style="--d:80ms">{post.data.title}</h1>
-      <p class="lead muted" data-reveal style="--d:140ms">{post.data.description}</p>
-    </header>
-    <div class="wrap"><div class="cover art art-4" data-reveal style="--d:200ms"></div></div>
-    <article class="prose" data-reveal><Content /></article>
+  <main class="wrap page">
+    <aside class="meta">
+      <a class="cmd back" href={url("blog/")}><span class="arr">←</span> Journal</a>
+      <dl class="mono">
+        <div><dt class="label faint">Published</dt><dd>{date}</dd></div>
+        <div><dt class="label faint">Reading</dt><dd>{Math.max(1, Math.round(words / 200))} min</dd></div>
+        {post.data.tags.length > 0 && <div><dt class="label faint">Tags</dt><dd class="tags">{post.data.tags.map((t) => <span class="tag">{t}</span>)}</dd></div>}
+      </dl>
+    </aside>
+    <div class="body">
+      <p class="label accent" data-reveal>Journal entry</p>
+      <h1 class="h1 title" data-reveal style="--d:60ms">{post.data.title}</h1>
+      <p class="body-lg muted lead" data-reveal style="--d:120ms">{post.data.description}</p>
+      <article class="prose" data-reveal style="--d:160ms"><Content /></article>
+    </div>
   </main>
   <Footer home={false} />
 </Base>
 <style>
-  .page { padding-top: 180px; }
-  .head { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .back { color: var(--muted); margin-bottom: 40px; transition: color 0.3s; }
-  .back:hover { color: var(--text); }
-  .title { margin-top: 20px; max-width: 18ch; font-size: clamp(38px, 5vw, 64px); }
-  .lead { margin-top: 24px; max-width: 36rem; }
-  .cover { margin: 64px auto 0; max-width: 1200px; height: clamp(240px, 40vw, 520px); border-radius: 40px; box-shadow: var(--shadow-lg); }
-  .prose { max-width: 42rem; margin: 80px auto 0; padding: 0 20px; font-size: 18px; line-height: 1.7; }
+  .page { display: grid; gap: 40px; padding-top: 64px; padding-bottom: 112px; }
+  @media (min-width: 1024px) { .page { grid-template-columns: 4fr 8fr; padding-top: 80px; } }
+  .meta { display: flex; flex-direction: column; gap: 24px; }
+  @media (min-width: 1024px) { .meta { position: sticky; top: 140px; align-self: start; } }
+  .back:hover .arr { transform: translateX(-4px); }
+  .meta dl { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .meta dl div { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .title { margin-top: 16px; max-width: 20ch; }
+  .lead { margin-top: 20px; max-width: 40rem; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .prose { max-width: 42rem; margin-top: 8px; font-size: 17px; line-height: 1.7; }
   .prose :global(p), .prose :global(ul), .prose :global(ol) { margin-top: 1.25em; }
-  .prose :global(h2) { margin-top: 2.2em; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; }
-  .prose :global(ul) { padding-left: 1.25em; list-style: disc; }
+  .prose :global(h2) { margin-top: 2.2em; font-family: var(--display); font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+  .prose :global(ul) { padding-left: 1.25em; list-style: square; }
   .prose :global(li + li) { margin-top: 0.5em; }
-  .prose :global(a) { text-decoration: underline; text-decoration-color: #ff416c; text-underline-offset: 0.2em; }
-  .prose :global(a:hover) { color: #ff416c; }
-  .prose :global(code) { font-size: 0.9em; padding: 0.15em 0.4em; border-radius: 6px; background: var(--soft); }
-  .prose :global(pre) { margin-top: 1.5em; padding: 20px; border-radius: 20px; overflow-x: auto; font-size: 14px; }
+  .prose :global(a) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+  .prose :global(a:hover) { color: var(--accent-ink); }
+  .prose :global(strong) { font-weight: 600; }
+  .prose :global(code) { font-family: var(--mono); font-size: 0.85em; padding: 0.1em 0.35em; background: var(--band); border: 1px solid var(--line); }
+  .prose :global(pre) { margin-top: 1.5em; padding: 20px; overflow-x: auto; font-size: 13px; border: 1px solid var(--line); }
 </style>

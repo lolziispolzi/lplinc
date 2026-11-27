@@ -12,15 +12,20 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 <Base title="Journal — Fahim Shariar" description="Notes on what Fahim Shariar is building, learning and breaking.">
   <Nav home={false} />
   <main class="wrap page">
-    <p class="label caps muted" data-reveal>Journal · {posts.length} {posts.length === 1 ? "entry" : "entries"}</p>
-    <h1 class="display title" data-reveal style="--d:80ms">Notes on what I'm building.</h1>
+    <div class="head">
+      <p class="label accent" data-reveal>Journal / {String(posts.length).padStart(2, "0")} {posts.length === 1 ? "entry" : "entries"}</p>
+      <h1 class="display title" data-reveal style="--d:60ms">Notes on what I'm building.</h1>
+      <p class="body-lg muted" data-reveal style="--d:120ms">A build log: what I'm working on, what I'm learning and what broke along the way.</p>
+    </div>
     <div class="grid">{posts.map((p, i) => <PostCard post={p} index={i} />)}</div>
   </main>
   <Footer home={false} />
 </Base>
 <style>
-  .page { padding-top: 200px; text-align: center; }
-  .title { margin: 20px auto 80px; max-width: 14ch; }
-  .grid { display: grid; gap: 32px; text-align: left; }
-  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .page { padding-top: 72px; padding-bottom: 112px; }
+  .head { display: flex; flex-direction: column; gap: 20px; padding-bottom: 48px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
+  .title { max-width: 14ch; }
+  .head .body-lg { max-width: 36rem; }
+  .grid { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 </style>
