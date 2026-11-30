@@ -5,13 +5,10 @@ import boat from "../assets/fahim-boat.jpg";
 import { nav, contact } from "../data/site";
 import { url } from "../lib/url";
 
-interface Props { home?: boolean }
-const { home = true } = Astro.props;
-const href = (h: string) => (home ? h : h === "#journal" ? url("blog/") : url(h));
 ---
 <header class="head">
   <div class="wrap bar">
-    <a class="id" href={home ? "#top" : url("")} aria-label="Fahim Shariar — home">
+    <a class="id" href="#top" aria-label="Fahim Shariar — home">
       <span class="mark">FS</span>
       <span class="who">
         <span class="label name">Fahim Shariar</span>
@@ -20,7 +17,7 @@ const href = (h: string) => (home ? h : h === "#journal" ? url("blog/") : url(h)
     </a>
     <p class="label avail"><span class="dot live"></span>Open to internships — 2026</p>
     <nav class="links" aria-label="Primary">
-      {nav.map((n, i) => <a class="label" href={href(n.href)}><span class="faint">0{i + 1}</span> {n.label}</a>)}
+      {nav.map((n, i) => <a class="label" href={n.href}><span class="faint">0{i + 1}</span> {n.label}</a>)}
     </nav>
     <div class="tools">
       <button type="button" class="sq" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false">
@@ -39,7 +36,7 @@ const href = (h: string) => (home ? h : h === "#journal" ? url("blog/") : url(h)
     </div>
   </div>
   <div class="menu" id="menu-panel" data-menu hidden>
-    {nav.map((n, i) => <a href={href(n.href)} data-menu-link><span class="label faint">0{i + 1}</span>{n.label}</a>)}
+    {nav.map((n, i) => <a href={n.href} data-menu-link><span class="label faint">0{i + 1}</span>{n.label}</a>)}
     <a href={url(contact.cv)} download data-menu-link><span class="label faint">CV</span>Download CV</a>
   </div>
 </header>

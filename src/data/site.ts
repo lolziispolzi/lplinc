@@ -5,7 +5,6 @@
 
 export const person = {
   name: "Fahim Shariar",
-  nickname: "Reyan",
   location: "Selangor, Malaysia",
   summary:
     "Software Engineering student at Taylor's University, building in Java and C++ and looking for internships where I can design and ship real software.",
@@ -26,7 +25,6 @@ export const nav = [
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
   { label: "Life", href: "#life" },
-  { label: "Journal", href: "#journal" },
   { label: "Contact", href: "#contact" },
 ];
 

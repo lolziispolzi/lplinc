@@ -2,9 +2,6 @@
 import { nav, contact } from "../data/site";
 import { url } from "../lib/url";
 
-interface Props { home?: boolean }
-const { home = true } = Astro.props;
-const href = (h: string) => (home ? h : h === "#journal" ? url("blog/") : url(h));
 const year = new Date().getFullYear();
 ---
 <footer class="foot">
@@ -25,7 +22,7 @@ const year = new Date().getFullYear();
     <div>
       <p class="label faint">Index</p>
       <ul class="mono">
-        {nav.map((n) => <li><a href={href(n.href)}>{n.label}</a></li>)}
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
       </ul>
     </div>
     <div>

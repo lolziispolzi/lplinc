@@ -1,8 +1,9 @@
-# lplinc — Fahim Shariar (Reyan)
+# lplinc — Fahim Shariar
 
-Personal site and journal, built with Astro in the Lumio design system
-(warm ivory, Inter, glass cards, three signature gradients). Page behaviour —
-smooth scroll, reveals, theme toggle, project tabs — is in `src/scripts/site.ts`.
+Personal portfolio, built with Astro in a Swiss structural style: paper and
+carbon, 1px hairlines, Hanken Grotesk, Inter and JetBrains Mono, one orange
+accent, light and dark themes. Page behaviour — smooth scroll, reveals, theme
+toggle, mobile menu — is in `src/scripts/site.ts`.
 
 ## Edit the content
 
@@ -10,7 +11,6 @@ smooth scroll, reveals, theme toggle, project tabs — is in `src/scripts/site.t
 | --- | --- |
 | Name, contact links, projects, education, experience | `src/data/site.ts` |
 | Photos | `src/assets/` (Astro resizes and compresses them on build) |
-| Journal posts | `src/content/blog/*.md` (front matter: title, description, date, tags, draft) |
 | CV download | `public/fahim-shariar-cv.docx` (swap for a PDF and update `contact.cv`) |
 | Colours and type scale | tokens at the top of `src/styles/global.css` |
 
