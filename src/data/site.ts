@@ -125,5 +125,16 @@ export const projects = [
     part: "Designed and developed the company's public site — structure, layout and build — to present its services and projects to clients.",
     tags: ["Web", "Design", "Client work"],
     href: "https://styledc.org",
+    linkLabel: "Visit site",
+  },
+  {
+    id: "notchisland",
+    name: "NotchIsland",
+    kind: "macOS app · open source",
+    part: "Designed and built the whole app in native Swift and SwiftUI — the notch overlay, music with synced lyrics, weather, calendar, live scores, notes and a file drop zone — with unit tests and CI builds on GitHub.",
+    tags: ["Swift", "SwiftUI", "macOS"],
+    href: "https://github.com/lolziispolzi/notchisland",
+    linkLabel: "View code",
+    role: "Solo build",
   },
 ];

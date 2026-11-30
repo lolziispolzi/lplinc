@@ -22,9 +22,9 @@ import { projects } from "../data/site";
           </div>
           <div class="side">
             <p class="label faint">My part</p>
-            <p class="mono strong">Design &amp; development</p>
+            <p class="mono strong">{p.role ?? "Design & development"}</p>
             {p.href
-              ? <a class="btn btn-ink" href={p.href} target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
+              ? <a class="btn btn-ink" href={p.href} target="_blank" rel="noopener">{p.linkLabel ?? "Visit site"} <span class="arr">↗</span></a>
               : <span class="label faint soon">Write-up coming</span>}
           </div>
         </li>
